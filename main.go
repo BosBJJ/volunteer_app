@@ -23,11 +23,6 @@ func main() {
 	}
 	defer conn.Close(ctx)
 
-	err = database.CreateSchema(ctx, conn)
-	if err != nil {
-		log.Fatal(err)
-	}
-
 	http.HandleFunc("/", Welcome)
 	http.HandleFunc("/volunteer", handlers.VolunteerHandler(conn))
 	http.HandleFunc("/volunteer/{id}", handlers.VolunteerByIDHandler(conn))
