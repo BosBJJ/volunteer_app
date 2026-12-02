@@ -10,8 +10,8 @@ import (
 )
 
 func SaveVolunteer(ctx context.Context, conn *pgx.Conn, volunteer *models.Volunteer) error {
-	query := `INSERT INTO volunteers (name, email) VALUES ($1, $2) RETURNING id, registered_at`
-	row := conn.QueryRow(ctx, query, volunteer.Name, volunteer.Email)
+	query := `INSERT INTO volunteers (name, email, user_id) VALUES ($1, $2, $3) RETURNING id, registered_at`
+	row := conn.QueryRow(ctx, query, volunteer.Name, volunteer.Email, volunteer.UserID)
 	err := row.Scan(&volunteer.Id, &volunteer.RegisteredAt)
 	if err != nil {
 		return fmt.Errorf("unable to save volunteer to database: %w", err)

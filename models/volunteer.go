@@ -7,6 +7,7 @@ type Volunteer struct {
 	Name         string    `json:"name"`
 	Email        string    `json:"email"`
 	RegisteredAt time.Time `json:"registeredAt"`
+	UserID       *int      `json:"user_id"`
 }
 
 type VolunteerUpdate struct {
